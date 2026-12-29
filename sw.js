@@ -1,0 +1,8 @@
+// 由 tools/release.py 產生，請勿手改
+const V = 'luye-balloon-3d-040deb24eb', FILES = ["./", "css/core.css", "css/theme.css", "data/big.webp", "data/geo.json", "data/land.bin", "data/mid.webp", "fonts/sans.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable.png", "icons/icon.svg", "index.html", "js/content.js", "js/core/audio.js", "js/core/boot.js", "js/core/chart.js", "js/core/kit.js", "js/core/people.js", "js/core/physics.js", "js/core/props.js", "js/core/stage.js", "js/core/tour.js", "js/core/ui.js", "js/main.js", "js/scenes/aqua.js", "js/scenes/balloon.js", "js/scenes/field.js", "js/scenes/flight.js", "js/scenes/lab.js", "js/scenes/land.js", "js/scenes/map.js", "js/scenes/tea.js", "js/scenes/village.js", "manifest.webmanifest", "vendor/gsap.js", "vendor/rapier.js", "vendor/three.js", "vendor/tone.js"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('luye-balloon-3d-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(caches.open(V).then(async c => { const nav = e.request.mode === 'navigate', hit = await c.match(nav ? './' : e.request, { ignoreSearch: true }); if (hit) return hit; try { return await fetch(e.request); } catch { return nav ? c.match('./') : Response.error(); } }));
+});
